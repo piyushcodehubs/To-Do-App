@@ -9,7 +9,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 
 COPY requirements.txt .
 
-RUN python -m pip install --no-cache-dir --requirement requirements.txt
+RUN pip install --no-cache-dir --requirement requirements.txt
 
 COPY . .
 
@@ -20,7 +20,6 @@ WORKDIR /app
 RUN addgroup --system appgroup && \
     adduser --system --ingroup appgroup appuser
 
-# hadolint ignore=DL3008
 RUN apt-get update && \
     apt-get install -y --no-install-recommends curl && \
     rm -rf /var/lib/apt/lists/*
