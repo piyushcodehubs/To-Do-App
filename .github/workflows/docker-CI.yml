@@ -29,6 +29,15 @@ jobs:
           ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
+    
 
+  docker-image-push:
+    needs: [dockerfile-Hadolint]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+      
+      
 
       
