@@ -5,7 +5,7 @@ on:
 
 jobs:
   dockerfile-Hadolint:
-    runs-on: ubuntu latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -16,6 +16,9 @@ jobs:
           dockerfile: Dockerfile
           recursive: true # Scans subdirectories for matching Dockerfiles
           failure-threshold: warning
+
+      - name: Build image
+        run: docker build -t piyushvers/to-do-app:${{ github.sha }} . 
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
