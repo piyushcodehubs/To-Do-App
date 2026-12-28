@@ -7,4 +7,6 @@ on:
 jobs:
   call-ci:
     uses: ./.github/workflows/Ci.yml
+  call-docker-ci:
+    uses: ./.github/workflows/docker-CI.yml
 

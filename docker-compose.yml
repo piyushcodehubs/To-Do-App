@@ -2,7 +2,7 @@ services:
   web:
     build:
       context: .
-    image: todoapp:latest
+    image: piyushvers/to-do-app:latest
     container_name: django_todoapp
     ports:
       - "8000:8000"
