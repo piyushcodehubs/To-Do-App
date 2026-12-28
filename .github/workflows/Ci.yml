@@ -1,0 +1,35 @@
+name: to-do-app
+
+on:
+  workflow_call:
+    
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Python setup
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache : 'pip'
+        
+      - name: Instll dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff test
+          if [-f requirements.txt]; then pip install -r requirrements.txt; fi
+
+      - name: lint check
+        run: ruff check .
+      
+      - name: django Check
+        run : python manage.py check
+      
+      - name: Test
+        run: python manage.py test
+
+      - name: Py test
+        run: pytest
