@@ -50,8 +50,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ vars.DOCKERHUB_USERNAME }}/piyushvers/to-do-app:latest
-            ${{ vars.DOCKERHUB_USERNAME }}/piyushvers/to-do-app:${{ github.sha }}
+            piyushvers/to-do-app:latest
+            piyushvers/to-do-app:${{ github.sha }}
       
       
       
