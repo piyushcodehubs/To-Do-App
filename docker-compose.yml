@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      context: .
+    image: todoapp:latest
+    container_name: django_todoapp
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8000/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+
+
+
