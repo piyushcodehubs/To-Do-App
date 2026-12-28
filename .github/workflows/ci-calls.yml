@@ -6,5 +6,5 @@ on:
       - main
 jobs:
   call-ci:
-    uses: ./github/workflows/Ci.yml
+    uses: ./.github/workflows/Ci.yml
 
