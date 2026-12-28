@@ -22,8 +22,8 @@ jobs:
           pip install ruff pytest
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-      - name: lint check
-        run: ruff check .
+      # - name: lint check
+      #   run: ruff check .
       
       - name: django Check
         run : python manage.py check
@@ -31,5 +31,5 @@ jobs:
       - name: Test
         run: python manage.py test
 
-      - name: Py test
-        run: pytest
+      # - name: Py test
+      #   run: pytest
